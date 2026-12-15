@@ -1,6 +1,7 @@
 function p_decisions = COMPETITION_CATIE_schedule_choice_probability_hetro(rewards_1, rewards_2, is_choice_1)
-%UNTITLED Summary of this function goes here
-%   Detailed explanation goes here
+%COMPETITION_CATIE_SCHEDULE_CHOICE_PROBABILITY_HETRO  Heterogeneous CATIE.
+%   Mixture over the CAB-k sub-agents k = 0,1,2, weighted by each sub-agent's
+%   posterior given the choices observed so far (Bayesian model averaging).
 
 % Define the number of sub-agents and the number of decisions in the task.
 K = 0:2;
@@ -21,8 +22,8 @@ agents_likelihoods_in_each_trial = cumprod([ones(n_sub_agents, 1), agents_choice
 normalized_agents_lielihoods_in_each_trial = agents_likelihoods_in_each_trial./sum(agents_likelihoods_in_each_trial);
 normalized_agents_lielihoods_in_all_but_last_trial = normalized_agents_lielihoods_in_each_trial(:, 1:end-1);
 
-% Compute the average choice probabilities across all sub-agents, weighted by their likelihoods.
-p_decisions = mean(agents_choice_probabilities' * normalized_agents_lielihoods_in_all_but_last_trial,2);
-% p_decisions = sum(agents_choice_probabilities .* normalized_agents_lielihoods_in_all_but_last_trial);
+% Compute the average choice probabilities across all sub-agents, weighted by
+% their likelihoods, separately for each trial.
+p_decisions = sum(agents_choice_probabilities .* normalized_agents_lielihoods_in_all_but_last_trial);
 
 end

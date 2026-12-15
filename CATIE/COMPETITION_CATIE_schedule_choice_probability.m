@@ -1,6 +1,6 @@
 function p_decisions = COMPETITION_CATIE_schedule_choice_probability(rewards_1, rewards_2, is_choice_1, k)
-%UNTITLED Summary of this function goes here
-%   Detailed explanation goes here
+%COMPETITION_CATIE_SCHEDULE_CHOICE_PROBABILITY  Trial-level CATIE likelihood.
+%   P(the choice actually made) on each trial, for the CAB-k sub-agent.
 %% parameters
 
 pHeuristic= 0.29;
@@ -105,8 +105,8 @@ for trial = 1:nTrials
         % Heuristic mode
         is_test_trend = (trial>2) && (is_choice_1(trial-1) == is_choice_1(trial-2)) && ((pays(trial-1) ~= pays(trial-2)));
         if is_test_trend
-            if ((is_choice_1(trial-1) && (pays(trial) > pays(trial-1))) ||... % Last choice in 1 and positive trend
-                    (~is_choice_1(trial) && (pays(trial) < pays(trial-1))))   % Last choice in 2 and negative trend
+            if ((is_choice_1(trial-1) && (pays(trial-1) > pays(trial-2))) ||... % Last choice in 1 and positive trend
+                    (~is_choice_1(trial-1) && (pays(trial-1) < pays(trial-2))))   % Last choice in 2 and negative trend
                 p_choose_1_heuristic_mode = pHeuristic;
             else
                 p_choose_1_heuristic_mode = 0;
